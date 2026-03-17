@@ -1,0 +1,19 @@
+{
+  "iconDefinitions": {
+    "_learner": {
+      "iconPath": "./icon.png"
+    },
+    "_file": {
+      "iconPath": "./icon.png"
+    }
+  },
+  "file": "_file",
+  "fileExtensions": {
+    "learner": "_learner",
+    "leaner": "_learner"
+  },
+  "fileNames": {
+    ".learner": "_learner",
+    ".leaner": "_learner"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "auto-createfile",
+  "displayName": "Auto CreateFile",
+  "description": "Tự động tạo file mã nguồn và file markdown khi tạo thư mục mới.",
+  "version": "0.0.3",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "autocreatefile-icons",
+        "label": "Auto CreateFile Icons",
+        "path": "./media/fileicons.json"
+      }
+    ],
+    "configuration": {
+      "title": "Auto CreateFile",
+      "properties": {
+        "autoCreateFile.language": {
+          "type": "string",
+          "default": "python",
+          "enum": [
+            "python",
+            "cpp",
+            "c",
+            "java",
+            "javascript",
+            "go",
+            "rust"
+          ],
+          "enumDescriptions": [
+            "Tạo file .py",
+            "Tạo file .cpp",
+            "Tạo file .c",
+            "Tạo file .java",
+            "Tạo file .js",
+            "Tạo file .go",
+            "Tạo file .rs"
+          ],
+          "description": "Ngôn ngữ được dùng để tự động tạo file tenThuMuc.<ext> trong thư mục mới."
+        },
+        "autoCreateFile.createMarkdown": {
+          "type": "boolean",
+          "default": true,
+          "description": "Đồng thời tạo file tenThuMuc.md khi tạo thư mục mới."
+        },
+        "autoCreateFile.overwriteExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Nếu bật, extension sẽ ghi đè lên các file đã tồn tại."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node ./node_modules/typescript/bin/tsc -p ./",
+    "watch": "node ./node_modules/typescript/bin/tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.5.4"
+  }
+}
