@@ -15,13 +15,6 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
-    "iconThemes": [
-      {
-        "id": "autocreatefile-icons",
-        "label": "Auto CreateFile Icons",
-        "path": "./media/fileicons.json"
-      }
-    ],
     "configuration": {
       "title": "Auto CreateFile",
       "properties": {
