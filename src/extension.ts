@@ -65,8 +65,10 @@ async function handleCreatedUri(uri: vscode.Uri): Promise<void> {
                 const machineName = os.hostname();
                 const time = new Date().toLocaleString("vi-VN");
                 let content = `///\n/// create by: ${machineName}\n/// time create: ${time}\n///\n\n`;
-                if (ext === "cpp" || ext === "c" || ext === "cc" || ext === "cxx") {
-                    content += "int main() {\n    return 0;\n}\n";
+                if (ext === "cpp" || ext === "cc" || ext === "cxx") {
+                    content += "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    return 0;\n}\n";
+                } else if (ext === "c") {
+                    content += "#include <stdio.h>\n\nint main() {\n    return 0;\n}\n";
                 }
                 await vscode.workspace.fs.writeFile(uri, new TextEncoder().encode(content));
             }
